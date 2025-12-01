@@ -1,0 +1,704 @@
+16:30:42 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/main.h:44,
+                 from ../Core/Src/main.c:20:
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:155: warning: "VD55G0_CMD_ACK" redefined
+  155 |         #define VD55G0_CMD_ACK                                                  0x00
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:150: note: this is the location of the previous definition
+  150 |         #define VD55G0_CMD_ACK                              0
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:162: warning: "VD55G0_CMD_ACK" redefined
+  162 |         #define VD55G0_CMD_ACK                                                  0
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:155: note: this is the location of the previous definition
+  155 |         #define VD55G0_CMD_ACK                                                  0x00
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:215: warning: "STREAM_STATICS_DARKCAL_CTRL" redefined
+  215 | #define  STREAM_STATICS_DARKCAL_CTRL                                    0x032A
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:205: note: this is the location of the previous definition
+  205 | #define STREAM_STATICS_DARKCAL_CTRL                     0x032C
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:138:6: warning: implicit declaration of function 'ISP_Init' [-Wimplicit-function-declaration]
+  138 |   if(ISP_Init(&hcamera_isp, &hdcmipp, 0, &appliHelpers, ISP_IQParamCacheInit1[0]) != ISP_OK)
+      |      ^~~~~~~~
+../Core/Src/main.c:149:7: warning: implicit declaration of function 'ISP_Start' [-Wimplicit-function-declaration]
+  149 |   if (ISP_Start(&hcamera_isp) != ISP_OK)
+      |       ^~~~~~~~~
+../Core/Src/main.c:159:15: warning: implicit declaration of function 'ISP_BackgroundProcess' [-Wimplicit-function-declaration]
+  159 |           if (ISP_BackgroundProcess(&hcamera_isp) != ISP_OK)
+      |               ^~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:161:26: warning: unused variable 'a' [-Wunused-variable]
+  161 |                   size_t a = 0;
+      |                          ^
+../Core/Src/main.c: In function 'GetSensorInfoHelper':
+../Core/Src/main.c:506:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  506 | }
+      | ^
+../Core/Src/main.c: In function 'SetSensorGainHelper':
+../Core/Src/main.c:516:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  516 | }
+      | ^
+../Core/Src/main.c: In function 'SetSensorExposureHelper':
+../Core/Src/main.c:537:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  537 | }
+      | ^
+../Core/Src/main.c: In function 'HAL_DCMIPP_PIPE_VsyncEventCallback':
+../Core/Src/main.c:568:7: warning: implicit declaration of function 'ISP_IncDumpFrameId' [-Wimplicit-function-declaration]
+  568 |       ISP_IncDumpFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:571:7: warning: implicit declaration of function 'ISP_IncMainFrameId' [-Wimplicit-function-declaration]
+  571 |       ISP_IncMainFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:572:7: warning: implicit declaration of function 'ISP_GatherStatistics' [-Wimplicit-function-declaration]
+  572 |       ISP_GatherStatistics(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:576:7: warning: implicit declaration of function 'ISP_IncAncillaryFrameId' [-Wimplicit-function-declaration]
+  576 |       ISP_IncAncillaryFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:366:13: warning: 'MX_RAMCFG_Init' defined but not used [-Wunused-function]
+  366 | static void MX_RAMCFG_Init(void)
+      |             ^~~~~~~~~~~~~~
+../Core/Src/main.c:318:13: warning: 'MX_I2C1_Init' defined but not used [-Wunused-function]
+  318 | static void MX_I2C1_Init(void)
+      |             ^~~~~~~~~~~~
+../Core/Src/main.c:263:13: warning: 'MX_DCMIPP_Init' defined but not used [-Wunused-function]
+  263 | static void MX_DCMIPP_Init(void)
+      |             ^~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "FSBL.elf" @"objects.list"  -ln6-evision-awb_gcc -ln6-evision-st-ae_gcc -mcpu=cortex-m55 -T"D:\STM32\STM32CubeIDE\Apollo5\FSBL\STM32N657B0HXQ_AXISRAM2_fsbl.ld" --specs=nosys.specs -Wl,-Map="FSBL.map" -Wl,--gc-sections -static -Wl,--cmse-implib -Wl,--out-implib=./secure_nsclib.o -L"C:\Users\Lenovo\STM32Cube\Repository\STM32Cube_FW_N6_V1.2.0\Middlewares\ST\STM32_ISP_Library\evision\Lib" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: FSBL.elf
+ 
+arm-none-eabi-size  FSBL.elf 
+arm-none-eabi-objdump -h -S FSBL.elf  > "FSBL.list"
+arm-none-eabi-objcopy  -O binary FSBL.elf  "FSBL.bin"
+   text	   data	    bss	    dec	    hex	filename
+ 135720	    368	   6272	 142360	  22c18	FSBL.elf
+Finished building: default.size.stdout
+ 
+Finished building: FSBL.bin
+ 
+Finished building: FSBL.list
+ 
+16:45:53 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/main.h:44,
+                 from ../Core/Src/main.c:20:
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:155: warning: "VD55G0_CMD_ACK" redefined
+  155 |         #define VD55G0_CMD_ACK                                                  0x00
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:150: note: this is the location of the previous definition
+  150 |         #define VD55G0_CMD_ACK                              0
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:162: warning: "VD55G0_CMD_ACK" redefined
+  162 |         #define VD55G0_CMD_ACK                                                  0
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:155: note: this is the location of the previous definition
+  155 |         #define VD55G0_CMD_ACK                                                  0x00
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:215: warning: "STREAM_STATICS_DARKCAL_CTRL" redefined
+  215 | #define  STREAM_STATICS_DARKCAL_CTRL                                    0x032A
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:205: note: this is the location of the previous definition
+  205 | #define STREAM_STATICS_DARKCAL_CTRL                     0x032C
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:138:6: warning: implicit declaration of function 'ISP_Init' [-Wimplicit-function-declaration]
+  138 |   if(ISP_Init(&hcamera_isp, &hdcmipp, 0, &appliHelpers, ISP_IQParamCacheInit1[0]) != ISP_OK)
+      |      ^~~~~~~~
+../Core/Src/main.c:149:7: warning: implicit declaration of function 'ISP_Start' [-Wimplicit-function-declaration]
+  149 |   if (ISP_Start(&hcamera_isp) != ISP_OK)
+      |       ^~~~~~~~~
+../Core/Src/main.c:159:15: warning: implicit declaration of function 'ISP_BackgroundProcess' [-Wimplicit-function-declaration]
+  159 |           if (ISP_BackgroundProcess(&hcamera_isp) != ISP_OK)
+      |               ^~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:161:26: warning: unused variable 'a' [-Wunused-variable]
+  161 |                   size_t a = 0;
+      |                          ^
+../Core/Src/main.c: In function 'GetSensorInfoHelper':
+../Core/Src/main.c:506:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  506 | }
+      | ^
+../Core/Src/main.c: In function 'SetSensorGainHelper':
+../Core/Src/main.c:516:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  516 | }
+      | ^
+../Core/Src/main.c: In function 'SetSensorExposureHelper':
+../Core/Src/main.c:537:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  537 | }
+      | ^
+../Core/Src/main.c: In function 'HAL_DCMIPP_PIPE_VsyncEventCallback':
+../Core/Src/main.c:568:7: warning: implicit declaration of function 'ISP_IncDumpFrameId' [-Wimplicit-function-declaration]
+  568 |       ISP_IncDumpFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:571:7: warning: implicit declaration of function 'ISP_IncMainFrameId' [-Wimplicit-function-declaration]
+  571 |       ISP_IncMainFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:572:7: warning: implicit declaration of function 'ISP_GatherStatistics' [-Wimplicit-function-declaration]
+  572 |       ISP_GatherStatistics(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:576:7: warning: implicit declaration of function 'ISP_IncAncillaryFrameId' [-Wimplicit-function-declaration]
+  576 |       ISP_IncAncillaryFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:318:13: warning: 'MX_I2C1_Init' defined but not used [-Wunused-function]
+  318 | static void MX_I2C1_Init(void)
+      |             ^~~~~~~~~~~~
+../Core/Src/main.c:263:13: warning: 'MX_DCMIPP_Init' defined but not used [-Wunused-function]
+  263 | static void MX_DCMIPP_Init(void)
+      |             ^~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "FSBL.elf" @"objects.list"  -ln6-evision-awb_gcc -ln6-evision-st-ae_gcc -mcpu=cortex-m55 -T"D:\STM32\STM32CubeIDE\Apollo5\FSBL\STM32N657B0HXQ_AXISRAM2_fsbl.ld" --specs=nosys.specs -Wl,-Map="FSBL.map" -Wl,--gc-sections -static -Wl,--cmse-implib -Wl,--out-implib=./secure_nsclib.o -L"C:\Users\Lenovo\STM32Cube\Repository\STM32Cube_FW_N6_V1.2.0\Middlewares\ST\STM32_ISP_Library\evision\Lib" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: FSBL.elf
+ 
+arm-none-eabi-size  FSBL.elf 
+arm-none-eabi-objdump -h -S FSBL.elf  > "FSBL.list"
+arm-none-eabi-objcopy  -O binary FSBL.elf  "FSBL.bin"
+   text	   data	    bss	    dec	    hex	filename
+ 135808	    368	   6296	 142472	  22c88	FSBL.elf
+Finished building: default.size.stdout
+ 
+Finished building: FSBL.bin
+ 
+Finished building: FSBL.list
+ 
+16:47:48 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135808	    368	   6296	 142472	  22c88	FSBL.elf
+Finished building: default.size.stdout
+ 
+16:49:26 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135808	    368	   6296	 142472	  22c88	FSBL.elf
+Finished building: default.size.stdout
+ 
+16:50:42 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135808	    368	   6296	 142472	  22c88	FSBL.elf
+Finished building: default.size.stdout
+ 
+16:52:23 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135808	    368	   6296	 142472	  22c88	FSBL.elf
+Finished building: default.size.stdout
+ 
+16:57:31 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135808	    368	   6296	 142472	  22c88	FSBL.elf
+Finished building: default.size.stdout
+ 
+17:06:38 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135808	    368	   6296	 142472	  22c88	FSBL.elf
+Finished building: default.size.stdout
+ 
+17:08:06 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135808	    368	   6296	 142472	  22c88	FSBL.elf
+Finished building: default.size.stdout
+ 
+17:11:47 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-gcc "C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/cmw_vd55g1.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"sensors/cmw_vd55g1.d" -MT"sensors/cmw_vd55g1.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "sensors/cmw_vd55g1.o"
+arm-none-eabi-gcc "../Core/Src/cmw_camera.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"Core/Src/cmw_camera.d" -MT"Core/Src/cmw_camera.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/cmw_camera.o"
+../Core/Src/cmw_camera.c: In function 'CMW_CAMERA_VD55G1_Init':
+../Core/Src/cmw_camera.c:957:5: warning: implicit declaration of function 'Error_Handler' [-Wimplicit-function-declaration]
+  957 |     Error_Handler();
+      |     ^~~~~~~~~~~~~
+../Core/Src/cmw_camera.c:924:26: warning: unused variable 'DonwsizeConf' [-Wunused-variable]
+  924 |   DCMIPP_DownsizeTypeDef DonwsizeConf ={0};
+      |                          ^~~~~~~~~~~~
+arm-none-eabi-gcc -o "FSBL.elf" @"objects.list"  -ln6-evision-awb_gcc -ln6-evision-st-ae_gcc -mcpu=cortex-m55 -T"D:\STM32\STM32CubeIDE\Apollo5\FSBL\STM32N657B0HXQ_AXISRAM2_fsbl.ld" --specs=nosys.specs -Wl,-Map="FSBL.map" -Wl,--gc-sections -static -Wl,--cmse-implib -Wl,--out-implib=./secure_nsclib.o -L"C:\Users\Lenovo\STM32Cube\Repository\STM32Cube_FW_N6_V1.2.0\Middlewares\ST\STM32_ISP_Library\evision\Lib" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: FSBL.elf
+ 
+arm-none-eabi-size  FSBL.elf 
+arm-none-eabi-objdump -h -S FSBL.elf  > "FSBL.list"
+arm-none-eabi-objcopy  -O binary FSBL.elf  "FSBL.bin"
+   text	   data	    bss	    dec	    hex	filename
+ 135808	    368	   6296	 142472	  22c88	FSBL.elf
+Finished building: default.size.stdout
+ 
+Finished building: FSBL.bin
+ 
+Finished building: FSBL.list
+ 
+17:14:44 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135808	    368	   6296	 142472	  22c88	FSBL.elf
+Finished building: default.size.stdout
+ 
+17:19:07 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/main.h:44,
+                 from ../Core/Src/main.c:20:
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:155: warning: "VD55G0_CMD_ACK" redefined
+  155 |         #define VD55G0_CMD_ACK                                                  0x00
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:150: note: this is the location of the previous definition
+  150 |         #define VD55G0_CMD_ACK                              0
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:162: warning: "VD55G0_CMD_ACK" redefined
+  162 |         #define VD55G0_CMD_ACK                                                  0
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:155: note: this is the location of the previous definition
+  155 |         #define VD55G0_CMD_ACK                                                  0x00
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:215: warning: "STREAM_STATICS_DARKCAL_CTRL" redefined
+  215 | #define  STREAM_STATICS_DARKCAL_CTRL                                    0x032A
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:205: note: this is the location of the previous definition
+  205 | #define STREAM_STATICS_DARKCAL_CTRL                     0x032C
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:138:6: warning: implicit declaration of function 'ISP_Init' [-Wimplicit-function-declaration]
+  138 |   if(ISP_Init(&hcamera_isp, &hdcmipp, 0, &appliHelpers, ISP_IQParamCacheInit1[0]) != ISP_OK)
+      |      ^~~~~~~~
+../Core/Src/main.c:149:7: warning: implicit declaration of function 'ISP_Start' [-Wimplicit-function-declaration]
+  149 |   if (ISP_Start(&hcamera_isp) != ISP_OK)
+      |       ^~~~~~~~~
+../Core/Src/main.c:159:15: warning: implicit declaration of function 'ISP_BackgroundProcess' [-Wimplicit-function-declaration]
+  159 |           if (ISP_BackgroundProcess(&hcamera_isp) != ISP_OK)
+      |               ^~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:161:26: warning: unused variable 'a' [-Wunused-variable]
+  161 |                   size_t a = 0;
+      |                          ^
+../Core/Src/main.c: In function 'GetSensorInfoHelper':
+../Core/Src/main.c:506:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  506 | }
+      | ^
+../Core/Src/main.c: In function 'SetSensorGainHelper':
+../Core/Src/main.c:516:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  516 | }
+      | ^
+../Core/Src/main.c: In function 'SetSensorExposureHelper':
+../Core/Src/main.c:537:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  537 | }
+      | ^
+../Core/Src/main.c: In function 'HAL_DCMIPP_PIPE_VsyncEventCallback':
+../Core/Src/main.c:568:7: warning: implicit declaration of function 'ISP_IncDumpFrameId' [-Wimplicit-function-declaration]
+  568 |       ISP_IncDumpFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:571:7: warning: implicit declaration of function 'ISP_IncMainFrameId' [-Wimplicit-function-declaration]
+  571 |       ISP_IncMainFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:572:7: warning: implicit declaration of function 'ISP_GatherStatistics' [-Wimplicit-function-declaration]
+  572 |       ISP_GatherStatistics(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:576:7: warning: implicit declaration of function 'ISP_IncAncillaryFrameId' [-Wimplicit-function-declaration]
+  576 |       ISP_IncAncillaryFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:318:13: warning: 'MX_I2C1_Init' defined but not used [-Wunused-function]
+  318 | static void MX_I2C1_Init(void)
+      |             ^~~~~~~~~~~~
+../Core/Src/main.c:263:13: warning: 'MX_DCMIPP_Init' defined but not used [-Wunused-function]
+  263 | static void MX_DCMIPP_Init(void)
+      |             ^~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "FSBL.elf" @"objects.list"  -ln6-evision-awb_gcc -ln6-evision-st-ae_gcc -mcpu=cortex-m55 -T"D:\STM32\STM32CubeIDE\Apollo5\FSBL\STM32N657B0HXQ_AXISRAM2_fsbl.ld" --specs=nosys.specs -Wl,-Map="FSBL.map" -Wl,--gc-sections -static -Wl,--cmse-implib -Wl,--out-implib=./secure_nsclib.o -L"C:\Users\Lenovo\STM32Cube\Repository\STM32Cube_FW_N6_V1.2.0\Middlewares\ST\STM32_ISP_Library\evision\Lib" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: FSBL.elf
+ 
+arm-none-eabi-size  FSBL.elf 
+arm-none-eabi-objdump -h -S FSBL.elf  > "FSBL.list"
+arm-none-eabi-objcopy  -O binary FSBL.elf  "FSBL.bin"
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+Finished building: default.size.stdout
+ 
+Finished building: FSBL.bin
+ 
+Finished building: FSBL.list
+ 
+17:33:49 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-gcc "C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/cmw_vd55g1.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"sensors/cmw_vd55g1.d" -MT"sensors/cmw_vd55g1.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "sensors/cmw_vd55g1.o"
+arm-none-eabi-gcc "D:/STM32/STM32CubeIDE/Apollo5/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_dcmipp.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"Drivers/STM32N6xx_HAL_Driver/stm32n6xx_hal_dcmipp.d" -MT"Drivers/STM32N6xx_HAL_Driver/stm32n6xx_hal_dcmipp.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32N6xx_HAL_Driver/stm32n6xx_hal_dcmipp.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+D:/STM32/STM32CubeIDE/Apollo5/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_dcmipp.c: In function 'HAL_DCMIPP_CSI_IRQHandler':
+In file included from ../Core/Inc/main.h:44,
+                 from ../Core/Src/main.c:20:
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:155: warning: "VD55G0_CMD_ACK" redefined
+  155 |         #define VD55G0_CMD_ACK                                                  0x00
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:150: note: this is the location of the previous definition
+  150 |         #define VD55G0_CMD_ACK                              0
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:162: warning: "VD55G0_CMD_ACK" redefined
+  162 |         #define VD55G0_CMD_ACK                                                  0
+      | 
+D:/STM32/STM32CubeIDE/Apollo5/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_dcmipp.c:3135:1: error: stray '`' in program
+ 3135 | `      hdcmipp->ErrorCode |= HAL_DCMIPP_CSI_ERROR_DPHY_CTRL;
+      | ^
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:155: note: this is the location of the previous definition
+  155 |         #define VD55G0_CMD_ACK                                                  0x00
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:215: warning: "STREAM_STATICS_DARKCAL_CTRL" redefined
+  215 | #define  STREAM_STATICS_DARKCAL_CTRL                                    0x032A
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:205: note: this is the location of the previous definition
+  205 | #define STREAM_STATICS_DARKCAL_CTRL                     0x032C
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:138:6: warning: implicit declaration of function 'ISP_Init' [-Wimplicit-function-declaration]
+  138 |   if(ISP_Init(&hcamera_isp, &hdcmipp, 0, &appliHelpers, ISP_IQParamCacheInit1[0]) != ISP_OK)
+      |      ^~~~~~~~
+../Core/Src/main.c:149:7: warning: implicit declaration of function 'ISP_Start' [-Wimplicit-function-declaration]
+  149 |   if (ISP_Start(&hcamera_isp) != ISP_OK)
+      |       ^~~~~~~~~
+make: *** [Drivers/STM32N6xx_HAL_Driver/subdir.mk:65: Drivers/STM32N6xx_HAL_Driver/stm32n6xx_hal_dcmipp.o] Error 1
+make: *** Waiting for unfinished jobs....
+../Core/Src/main.c:159:15: warning: implicit declaration of function 'ISP_BackgroundProcess' [-Wimplicit-function-declaration]
+  159 |           if (ISP_BackgroundProcess(&hcamera_isp) != ISP_OK)
+      |               ^~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:161:26: warning: unused variable 'a' [-Wunused-variable]
+  161 |                   size_t a = 0;
+      |                          ^
+../Core/Src/main.c: In function 'GetSensorInfoHelper':
+../Core/Src/main.c:506:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  506 | }
+      | ^
+../Core/Src/main.c: In function 'SetSensorGainHelper':
+../Core/Src/main.c:516:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  516 | }
+      | ^
+../Core/Src/main.c: In function 'SetSensorExposureHelper':
+../Core/Src/main.c:537:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  537 | }
+      | ^
+../Core/Src/main.c: In function 'HAL_DCMIPP_PIPE_VsyncEventCallback':
+../Core/Src/main.c:568:7: warning: implicit declaration of function 'ISP_IncDumpFrameId' [-Wimplicit-function-declaration]
+  568 |       ISP_IncDumpFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:571:7: warning: implicit declaration of function 'ISP_IncMainFrameId' [-Wimplicit-function-declaration]
+  571 |       ISP_IncMainFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:572:7: warning: implicit declaration of function 'ISP_GatherStatistics' [-Wimplicit-function-declaration]
+  572 |       ISP_GatherStatistics(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:576:7: warning: implicit declaration of function 'ISP_IncAncillaryFrameId' [-Wimplicit-function-declaration]
+  576 |       ISP_IncAncillaryFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:318:13: warning: 'MX_I2C1_Init' defined but not used [-Wunused-function]
+  318 | static void MX_I2C1_Init(void)
+      |             ^~~~~~~~~~~~
+../Core/Src/main.c:263:13: warning: 'MX_DCMIPP_Init' defined but not used [-Wunused-function]
+  263 | static void MX_DCMIPP_Init(void)
+      |             ^~~~~~~~~~~~~~
+"make -j8 all" terminated with exit code 2. Build might be incomplete.
+17:34:20 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-gcc "D:/STM32/STM32CubeIDE/Apollo5/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_dcmipp.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"Drivers/STM32N6xx_HAL_Driver/stm32n6xx_hal_dcmipp.d" -MT"Drivers/STM32N6xx_HAL_Driver/stm32n6xx_hal_dcmipp.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32N6xx_HAL_Driver/stm32n6xx_hal_dcmipp.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/main.h:44,
+                 from ../Core/Src/main.c:20:
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:155: warning: "VD55G0_CMD_ACK" redefined
+  155 |         #define VD55G0_CMD_ACK                                                  0x00
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:150: note: this is the location of the previous definition
+  150 |         #define VD55G0_CMD_ACK                              0
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:162: warning: "VD55G0_CMD_ACK" redefined
+  162 |         #define VD55G0_CMD_ACK                                                  0
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:155: note: this is the location of the previous definition
+  155 |         #define VD55G0_CMD_ACK                                                  0x00
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:215: warning: "STREAM_STATICS_DARKCAL_CTRL" redefined
+  215 | #define  STREAM_STATICS_DARKCAL_CTRL                                    0x032A
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:205: note: this is the location of the previous definition
+  205 | #define STREAM_STATICS_DARKCAL_CTRL                     0x032C
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:138:6: warning: implicit declaration of function 'ISP_Init' [-Wimplicit-function-declaration]
+  138 |   if(ISP_Init(&hcamera_isp, &hdcmipp, 0, &appliHelpers, ISP_IQParamCacheInit1[0]) != ISP_OK)
+      |      ^~~~~~~~
+../Core/Src/main.c:149:7: warning: implicit declaration of function 'ISP_Start' [-Wimplicit-function-declaration]
+  149 |   if (ISP_Start(&hcamera_isp) != ISP_OK)
+      |       ^~~~~~~~~
+../Core/Src/main.c:159:15: warning: implicit declaration of function 'ISP_BackgroundProcess' [-Wimplicit-function-declaration]
+  159 |           if (ISP_BackgroundProcess(&hcamera_isp) != ISP_OK)
+      |               ^~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:161:26: warning: unused variable 'a' [-Wunused-variable]
+  161 |                   size_t a = 0;
+      |                          ^
+../Core/Src/main.c: In function 'GetSensorInfoHelper':
+../Core/Src/main.c:506:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  506 | }
+      | ^
+../Core/Src/main.c: In function 'SetSensorGainHelper':
+../Core/Src/main.c:516:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  516 | }
+      | ^
+../Core/Src/main.c: In function 'SetSensorExposureHelper':
+../Core/Src/main.c:537:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  537 | }
+      | ^
+../Core/Src/main.c: In function 'HAL_DCMIPP_PIPE_VsyncEventCallback':
+../Core/Src/main.c:568:7: warning: implicit declaration of function 'ISP_IncDumpFrameId' [-Wimplicit-function-declaration]
+  568 |       ISP_IncDumpFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:571:7: warning: implicit declaration of function 'ISP_IncMainFrameId' [-Wimplicit-function-declaration]
+  571 |       ISP_IncMainFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:572:7: warning: implicit declaration of function 'ISP_GatherStatistics' [-Wimplicit-function-declaration]
+  572 |       ISP_GatherStatistics(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:576:7: warning: implicit declaration of function 'ISP_IncAncillaryFrameId' [-Wimplicit-function-declaration]
+  576 |       ISP_IncAncillaryFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:318:13: warning: 'MX_I2C1_Init' defined but not used [-Wunused-function]
+  318 | static void MX_I2C1_Init(void)
+      |             ^~~~~~~~~~~~
+../Core/Src/main.c:263:13: warning: 'MX_DCMIPP_Init' defined but not used [-Wunused-function]
+  263 | static void MX_DCMIPP_Init(void)
+      |             ^~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "FSBL.elf" @"objects.list"  -ln6-evision-awb_gcc -ln6-evision-st-ae_gcc -mcpu=cortex-m55 -T"D:\STM32\STM32CubeIDE\Apollo5\FSBL\STM32N657B0HXQ_AXISRAM2_fsbl.ld" --specs=nosys.specs -Wl,-Map="FSBL.map" -Wl,--gc-sections -static -Wl,--cmse-implib -Wl,--out-implib=./secure_nsclib.o -L"C:\Users\Lenovo\STM32Cube\Repository\STM32Cube_FW_N6_V1.2.0\Middlewares\ST\STM32_ISP_Library\evision\Lib" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: FSBL.elf
+ 
+arm-none-eabi-size  FSBL.elf 
+arm-none-eabi-objdump -h -S FSBL.elf  > "FSBL.list"
+arm-none-eabi-objcopy  -O binary FSBL.elf  "FSBL.bin"
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+Finished building: default.size.stdout
+ 
+Finished building: FSBL.bin
+ 
+Finished building: FSBL.list
+ 
+17:35:42 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-gcc "C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/cmw_vd55g1.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"sensors/cmw_vd55g1.d" -MT"sensors/cmw_vd55g1.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "sensors/cmw_vd55g1.o"
+arm-none-eabi-gcc -o "FSBL.elf" @"objects.list"  -ln6-evision-awb_gcc -ln6-evision-st-ae_gcc -mcpu=cortex-m55 -T"D:\STM32\STM32CubeIDE\Apollo5\FSBL\STM32N657B0HXQ_AXISRAM2_fsbl.ld" --specs=nosys.specs -Wl,-Map="FSBL.map" -Wl,--gc-sections -static -Wl,--cmse-implib -Wl,--out-implib=./secure_nsclib.o -L"C:\Users\Lenovo\STM32Cube\Repository\STM32Cube_FW_N6_V1.2.0\Middlewares\ST\STM32_ISP_Library\evision\Lib" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: FSBL.elf
+ 
+arm-none-eabi-size  FSBL.elf 
+arm-none-eabi-objdump -h -S FSBL.elf  > "FSBL.list"
+arm-none-eabi-objcopy  -O binary FSBL.elf  "FSBL.bin"
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+Finished building: default.size.stdout
+ 
+Finished building: FSBL.bin
+ 
+Finished building: FSBL.list
+ 
+17:37:29 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+Finished building: default.size.stdout
+ 
+17:37:52 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+Finished building: default.size.stdout
+ 
+17:38:20 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+Finished building: default.size.stdout
+ 
+17:39:31 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/main.h:44,
+                 from ../Core/Src/main.c:20:
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:155: warning: "VD55G0_CMD_ACK" redefined
+  155 |         #define VD55G0_CMD_ACK                                                  0x00
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:150: note: this is the location of the previous definition
+  150 |         #define VD55G0_CMD_ACK                              0
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:162: warning: "VD55G0_CMD_ACK" redefined
+  162 |         #define VD55G0_CMD_ACK                                                  0
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:155: note: this is the location of the previous definition
+  155 |         #define VD55G0_CMD_ACK                                                  0x00
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:215: warning: "STREAM_STATICS_DARKCAL_CTRL" redefined
+  215 | #define  STREAM_STATICS_DARKCAL_CTRL                                    0x032A
+      | 
+C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0/vd55g0.h:205: note: this is the location of the previous definition
+  205 | #define STREAM_STATICS_DARKCAL_CTRL                     0x032C
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:138:6: warning: implicit declaration of function 'ISP_Init' [-Wimplicit-function-declaration]
+  138 |   if(ISP_Init(&hcamera_isp, &hdcmipp, 0, &appliHelpers, ISP_IQParamCacheInit1[0]) != ISP_OK)
+      |      ^~~~~~~~
+../Core/Src/main.c:149:7: warning: implicit declaration of function 'ISP_Start' [-Wimplicit-function-declaration]
+  149 |   if (ISP_Start(&hcamera_isp) != ISP_OK)
+      |       ^~~~~~~~~
+../Core/Src/main.c:159:15: warning: implicit declaration of function 'ISP_BackgroundProcess' [-Wimplicit-function-declaration]
+  159 |           if (ISP_BackgroundProcess(&hcamera_isp) != ISP_OK)
+      |               ^~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:161:26: warning: unused variable 'a' [-Wunused-variable]
+  161 |                   size_t a = 0;
+      |                          ^
+../Core/Src/main.c: In function 'GetSensorInfoHelper':
+../Core/Src/main.c:506:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  506 | }
+      | ^
+../Core/Src/main.c: In function 'SetSensorGainHelper':
+../Core/Src/main.c:516:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  516 | }
+      | ^
+../Core/Src/main.c: In function 'SetSensorExposureHelper':
+../Core/Src/main.c:537:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  537 | }
+      | ^
+../Core/Src/main.c: In function 'HAL_DCMIPP_PIPE_VsyncEventCallback':
+../Core/Src/main.c:568:7: warning: implicit declaration of function 'ISP_IncDumpFrameId' [-Wimplicit-function-declaration]
+  568 |       ISP_IncDumpFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:571:7: warning: implicit declaration of function 'ISP_IncMainFrameId' [-Wimplicit-function-declaration]
+  571 |       ISP_IncMainFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:572:7: warning: implicit declaration of function 'ISP_GatherStatistics' [-Wimplicit-function-declaration]
+  572 |       ISP_GatherStatistics(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:576:7: warning: implicit declaration of function 'ISP_IncAncillaryFrameId' [-Wimplicit-function-declaration]
+  576 |       ISP_IncAncillaryFrameId(&hcamera_isp);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:318:13: warning: 'MX_I2C1_Init' defined but not used [-Wunused-function]
+  318 | static void MX_I2C1_Init(void)
+      |             ^~~~~~~~~~~~
+../Core/Src/main.c:263:13: warning: 'MX_DCMIPP_Init' defined but not used [-Wunused-function]
+  263 | static void MX_DCMIPP_Init(void)
+      |             ^~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "FSBL.elf" @"objects.list"  -ln6-evision-awb_gcc -ln6-evision-st-ae_gcc -mcpu=cortex-m55 -T"D:\STM32\STM32CubeIDE\Apollo5\FSBL\STM32N657B0HXQ_AXISRAM2_fsbl.ld" --specs=nosys.specs -Wl,-Map="FSBL.map" -Wl,--gc-sections -static -Wl,--cmse-implib -Wl,--out-implib=./secure_nsclib.o -L"C:\Users\Lenovo\STM32Cube\Repository\STM32Cube_FW_N6_V1.2.0\Middlewares\ST\STM32_ISP_Library\evision\Lib" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: FSBL.elf
+ 
+arm-none-eabi-size  FSBL.elf 
+arm-none-eabi-objdump -h -S FSBL.elf  > "FSBL.list"
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+arm-none-eabi-objcopy  -O binary FSBL.elf  "FSBL.bin"
+Finished building: default.size.stdout
+ 
+Finished building: FSBL.bin
+ 
+Finished building: FSBL.list
+ 
+17:40:20 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+Finished building: default.size.stdout
+ 
+17:41:39 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+Finished building: default.size.stdout
+ 
+17:46:17 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+Finished building: default.size.stdout
+ 
+17:47:01 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/cmw_camera.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"Core/Src/cmw_camera.d" -MT"Core/Src/cmw_camera.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/cmw_camera.o"
+../Core/Src/cmw_camera.c: In function 'CMW_CAMERA_VD55G1_Init':
+../Core/Src/cmw_camera.c:957:5: warning: implicit declaration of function 'Error_Handler' [-Wimplicit-function-declaration]
+  957 |     Error_Handler();
+      |     ^~~~~~~~~~~~~
+../Core/Src/cmw_camera.c:924:26: warning: unused variable 'DonwsizeConf' [-Wunused-variable]
+  924 |   DCMIPP_DownsizeTypeDef DonwsizeConf ={0};
+      |                          ^~~~~~~~~~~~
+arm-none-eabi-gcc -o "FSBL.elf" @"objects.list"  -ln6-evision-awb_gcc -ln6-evision-st-ae_gcc -mcpu=cortex-m55 -T"D:\STM32\STM32CubeIDE\Apollo5\FSBL\STM32N657B0HXQ_AXISRAM2_fsbl.ld" --specs=nosys.specs -Wl,-Map="FSBL.map" -Wl,--gc-sections -static -Wl,--cmse-implib -Wl,--out-implib=./secure_nsclib.o -L"C:\Users\Lenovo\STM32Cube\Repository\STM32Cube_FW_N6_V1.2.0\Middlewares\ST\STM32_ISP_Library\evision\Lib" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: FSBL.elf
+ 
+arm-none-eabi-size  FSBL.elf 
+arm-none-eabi-objdump -h -S FSBL.elf  > "FSBL.list"
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+arm-none-eabi-objcopy  -O binary FSBL.elf  "FSBL.bin"
+Finished building: default.size.stdout
+ 
+Finished building: FSBL.bin
+ 
+Finished building: FSBL.list
+ 
+19:30:17 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-gcc "C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/cmw_vd55g1.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"sensors/cmw_vd55g1.d" -MT"sensors/cmw_vd55g1.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "sensors/cmw_vd55g1.o"
+arm-none-eabi-gcc -o "FSBL.elf" @"objects.list"  -ln6-evision-awb_gcc -ln6-evision-st-ae_gcc -mcpu=cortex-m55 -T"D:\STM32\STM32CubeIDE\Apollo5\FSBL\STM32N657B0HXQ_AXISRAM2_fsbl.ld" --specs=nosys.specs -Wl,-Map="FSBL.map" -Wl,--gc-sections -static -Wl,--cmse-implib -Wl,--out-implib=./secure_nsclib.o -L"C:\Users\Lenovo\STM32Cube\Repository\STM32Cube_FW_N6_V1.2.0\Middlewares\ST\STM32_ISP_Library\evision\Lib" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: FSBL.elf
+ 
+arm-none-eabi-size  FSBL.elf 
+arm-none-eabi-objdump -h -S FSBL.elf  > "FSBL.list"
+arm-none-eabi-objcopy  -O binary FSBL.elf  "FSBL.bin"
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+Finished building: default.size.stdout
+ 
+Finished building: FSBL.bin
+ 
+Finished building: FSBL.list
+ 
+19:34:31 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-gcc "C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/cmw_vd55g1.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"sensors/cmw_vd55g1.d" -MT"sensors/cmw_vd55g1.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "sensors/cmw_vd55g1.o"
+arm-none-eabi-gcc "../Core/Src/cmw_camera.c" -mcpu=cortex-m55 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32N657xx -c -I../Core/Inc -I../../Drivers/STM32N6xx_HAL_Driver/Inc -I../../Drivers/CMSIS/Device/ST/STM32N6xx/Include -I../../Drivers/STM32N6xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Include -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/evision/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp/Inc" -I"C:/Users/Lenovo/STM32Cube/Repository/STM32Cube_FW_N6_V1.2.0/Middlewares/ST/STM32_ISP_Library/isp_param_conf" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g0" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd55g1" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/imx335" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors/vd6g" -I"C:/Users/Lenovo/Desktop/stm32-mw-camera/sensors" -I"D:/STM32/STM32CubeIDE/Apollo5/FSBL/BSP" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -mcmse -MMD -MP -MF"Core/Src/cmw_camera.d" -MT"Core/Src/cmw_camera.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/cmw_camera.o"
+../Core/Src/cmw_camera.c: In function 'CMW_CAMERA_VD55G1_Init':
+../Core/Src/cmw_camera.c:957:5: warning: implicit declaration of function 'Error_Handler' [-Wimplicit-function-declaration]
+  957 |     Error_Handler();
+      |     ^~~~~~~~~~~~~
+../Core/Src/cmw_camera.c:924:26: warning: unused variable 'DonwsizeConf' [-Wunused-variable]
+  924 |   DCMIPP_DownsizeTypeDef DonwsizeConf ={0};
+      |                          ^~~~~~~~~~~~
+arm-none-eabi-gcc -o "FSBL.elf" @"objects.list"  -ln6-evision-awb_gcc -ln6-evision-st-ae_gcc -mcpu=cortex-m55 -T"D:\STM32\STM32CubeIDE\Apollo5\FSBL\STM32N657B0HXQ_AXISRAM2_fsbl.ld" --specs=nosys.specs -Wl,-Map="FSBL.map" -Wl,--gc-sections -static -Wl,--cmse-implib -Wl,--out-implib=./secure_nsclib.o -L"C:\Users\Lenovo\STM32Cube\Repository\STM32Cube_FW_N6_V1.2.0\Middlewares\ST\STM32_ISP_Library\evision\Lib" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: FSBL.elf
+ 
+arm-none-eabi-size  FSBL.elf 
+arm-none-eabi-objdump -h -S FSBL.elf  > "FSBL.list"
+arm-none-eabi-objcopy  -O binary FSBL.elf  "FSBL.bin"
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+Finished building: default.size.stdout
+ 
+Finished building: FSBL.bin
+ 
+Finished building: FSBL.list
+ 
+19:37:30 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+Finished building: default.size.stdout
+ 

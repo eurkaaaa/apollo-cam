@@ -1,0 +1,17 @@
+../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_ll_bus.h:1165:22:LL_AHB3_GRP1_EnableClock	24	static
+../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_ll_bus.h:1407:22:LL_AHB4_GRP1_EnableClock	24	static
+../Core/Src/main.c:84:5:main	96	static,ignoring_inline_asm
+../Core/Src/main.c:176:6:SystemClock_Config	224	static
+../Core/Src/main.c:263:13:MX_DCMIPP_Init	48	static
+../Core/Src/main.c:318:13:MX_I2C1_Init	8	static
+../Core/Src/main.c:366:13:MX_RAMCFG_Init	8	static
+../Core/Src/main.c:413:15:SystemIsolation_Config	16	static
+../Core/Src/main.c:452:13:MX_GPIO_Init	32	static
+../Core/Src/main.c:503:26:GetSensorInfoHelper	16	static
+../Core/Src/main.c:512:26:SetSensorGainHelper	16	static
+../Core/Src/main.c:522:26:GetSensorGainHelper	16	static
+../Core/Src/main.c:533:26:SetSensorExposureHelper	16	static
+../Core/Src/main.c:543:26:GetSensorExposureHelper	16	static
+../Core/Src/main.c:550:6:HAL_DCMIPP_PIPE_FrameEventCallback	16	static
+../Core/Src/main.c:561:6:HAL_DCMIPP_PIPE_VsyncEventCallback	16	static
+../Core/Src/main.c:586:6:Error_Handler	4	static,ignoring_inline_asm

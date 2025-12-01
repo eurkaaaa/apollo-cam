@@ -1,0 +1,10 @@
+19:37:30 **** Incremental Build of configuration Debug for project FSBL ****
+make -j8 all 
+arm-none-eabi-size  FSBL.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 135800	    368	   6296	 142464	  22c80	FSBL.elf
+Finished building: default.size.stdout
+ 
+
+19:37:30 Build Finished. 0 errors, 0 warnings. (took 358ms)
+

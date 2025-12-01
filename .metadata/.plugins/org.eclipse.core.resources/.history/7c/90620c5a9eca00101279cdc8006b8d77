@@ -1,0 +1,70 @@
+// ...existing code...
+#ifndef APOLLO_BUS_H
+#define APOLLO_BUS_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include "stm32n6xx_hal.h" /* 根据实际 MCU 修改 */
+#include "apollo_error.h"
+
+#if defined(BSP_USE_CMSIS_OS)
+#include "cmsis_os.h"
+#endif
+
+/* I2C1 board definitions - 请按 apollo 板实际硬件调整下面宏 */
+#define BUS_I2C1                               I2C1
+#define BUS_I2C1_CLK_ENABLE()                  __HAL_RCC_I2C1_CLK_ENABLE()
+#define BUS_I2C1_CLK_DISABLE()                 __HAL_RCC_I2C1_CLK_DISABLE()
+#define BUS_I2C1_SCL_GPIO_CLK_ENABLE()         __HAL_RCC_GPIOE_CLK_ENABLE()
+#define BUS_I2C1_SCL_GPIO_CLK_DISABLE()        __HAL_RCC_GPIOE_CLK_DISABLE()
+#define BUS_I2C1_SDA_GPIO_CLK_ENABLE()         __HAL_RCC_GPIOC_CLK_ENABLE()
+#define BUS_I2C1_SDA_GPIO_CLK_DISABLE()        __HAL_RCC_GPIOC_CLK_DISABLE()
+
+#define BUS_I2C1_FORCE_RESET()                 __HAL_RCC_I2C1_FORCE_RESET()
+#define BUS_I2C1_RELEASE_RESET()               __HAL_RCC_I2C1_RELEASE_RESET()
+
+/* 默认引脚：PE5=SCL, PC1=SDA */
+#define BUS_I2C1_SCL_PIN                       GPIO_PIN_5
+#define BUS_I2C1_SDA_PIN                       GPIO_PIN_1
+#define BUS_I2C1_SCL_GPIO_PORT                 GPIOE
+#define BUS_I2C1_SDA_GPIO_PORT                 GPIOC
+#define BUS_I2C1_SCL_AF                        GPIO_AF4_I2C1
+#define BUS_I2C1_SDA_AF                        GPIO_AF4_I2C1
+
+#ifndef BUS_I2C1_FREQUENCY
+#define BUS_I2C1_FREQUENCY  100000U /* 100 kHz */
+#endif
+
+/* Exported variables */
+extern I2C_HandleTypeDef hbus_i2c1;
+
+/* Exported functions */
+int32_t BSP_I2C1_Init(void);
+int32_t BSP_I2C1_DeInit(void);
+int32_t BSP_I2C1_WriteReg(uint16_t DevAddr, uint16_t Reg, uint8_t *pData, uint16_t Length);
+int32_t BSP_I2C1_ReadReg(uint16_t DevAddr, uint16_t Reg, uint8_t *pData, uint16_t Length);
+int32_t BSP_I2C1_WriteReg16(uint16_t DevAddr, uint16_t Reg, uint8_t *pData, uint16_t Length);
+int32_t BSP_I2C1_ReadReg16(uint16_t DevAddr, uint16_t Reg, uint8_t *pData, uint16_t Length);
+int32_t BSP_I2C1_IsReady(uint16_t DevAddr, uint32_t Trials);
+HAL_StatusTypeDef MX_I2C1_Init(I2C_HandleTypeDef *hi2c, uint32_t timing);
+
+#if (USE_HAL_I2C_REGISTER_CALLBACKS == 1)
+typedef struct
+{
+  void (* MspInitCallback)(I2C_HandleTypeDef *);
+  void (* MspDeInitCallback)(I2C_HandleTypeDef *);
+}BSP_I2C_Cb_t;
+int32_t BSP_I2C1_RegisterDefaultMspCallbacks(void);
+int32_t BSP_I2C1_RegisterMspCallbacks(BSP_I2C_Cb_t *Callback);
+#endif
+
+int32_t BSP_GetTick(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* APOLLO_BUS_H */
+// ...existing code...

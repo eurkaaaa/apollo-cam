@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "stm32n6xx_hal_conf.h": "c",
+        "stm32n6xx_hal_ramcfg.h": "c",
+        "stm32n6xx_hal_i2c.h": "c",
+        "stm32n6xx_hal_gpio.h": "c",
+        "stm32n6xx_hal_rif.h": "c",
+        "stm32n6xx.h": "c"
+    }
+}

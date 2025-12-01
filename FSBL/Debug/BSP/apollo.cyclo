@@ -1,0 +1,16 @@
+../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_ll_bus.h:1407:22:LL_AHB4_GRP1_EnableClock	1
+../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_ll_bus.h:2273:22:LL_APB1_GRP1_EnableClock	1
+../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_ll_bus.h:2403:22:LL_APB1_GRP1_DisableClock	1
+../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_ll_bus.h:2465:22:LL_APB1_GRP1_ForceReset	1
+../../Drivers/STM32N6xx_HAL_Driver/Inc/stm32n6xx_ll_bus.h:2527:22:LL_APB1_GRP1_ReleaseReset	1
+../BSP/apollo.c:10:26:MX_I2C1_Init	4
+../BSP/apollo.c:52:13:I2C1_MspInit	1
+../BSP/apollo.c:81:13:I2C1_MspDeInit	1
+../BSP/apollo.c:92:9:BSP_I2C1_Init	3
+../BSP/apollo.c:104:9:BSP_I2C1_DeInit	4
+../BSP/apollo.c:116:9:BSP_I2C1_WriteReg	2
+../BSP/apollo.c:123:9:BSP_I2C1_ReadReg	2
+../BSP/apollo.c:130:9:BSP_I2C1_WriteReg16	2
+../BSP/apollo.c:137:9:BSP_I2C1_ReadReg16	2
+../BSP/apollo.c:144:9:BSP_I2C1_IsReady	2
+../BSP/apollo.c:150:9:BSP_GetTick	1

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="hasShownOverlayPopupBefore" value="true"/>
+	<item key="replaceBarOpen" value="false"/>
+	<list key="searchhistory">
+		<item value="sr1flags"/>
+		<item value="init"/>
+		<item value="Camera_Ctx"/>
+		<item value="hcamera_dcmipp"/>
+		<item value="CMW_CAMERA_ShutdownPin"/>
+		<item value="CMW_CAMERA_PwrDown"/>
+		<item value="EN_CAM_PIN"/>
+		<item value="HAL_I2C_MspInit"/>
+		<item value="MX_GPIO_Init"/>
+		<item value="hi2c1"/>
+		<item value="camera_bsp"/>
+		<item value="hdcmipp"/>
+	</list>
+</section>
